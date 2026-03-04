@@ -41,6 +41,22 @@ From the repo root:
 - dotnet run --project SemanticLayer
 - GraphQL endpoint: http://localhost:5000/graphql
 
+## Power BI Desktop (M-only)
+Use the M function in [PowerBIConnector/MIConnector.pq](PowerBIConnector/MIConnector.pq) without installing the SDK.
+
+1) Power BI Desktop -> Get Data -> Blank Query
+2) Advanced Editor -> paste the contents of [PowerBIConnector/MIConnector.pq](PowerBIConnector/MIConnector.pq)
+3) Rename that query to `MIConnectorFunction`
+4) Create another Blank Query and use:
+```
+let
+  Nav = MIConnectorFunction("http://localhost:5156/graphql"),
+  Deals = Nav{[Name="Deals"]}[Data]
+in
+  Deals
+```
+You can swap `Deals` for `DealKpis`, `DealTypeBreakdown`, `FeesBySector`, `DealsByListingCountry`, or `TopIssuers`.
+
 ## Example Query
 ```
 query {
