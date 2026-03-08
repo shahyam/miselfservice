@@ -6,7 +6,7 @@ This workspace contains a small semantic layer over primary capital markets data
 ## Components
 - primary_capital_market.csv
   - Sample dataset with deal, underwriting, fee, and regulatory fields.
-- SemanticLayer (ASP.NET Core / .NET 10)
+- SemanticLayer (ASP.NET Core / .NET 9)
   - GraphQL API (HotChocolate) with paging, filtering, and sorting.
   - EF Core with SQLite as the semantic layer storage.
   - CSV seeding on startup so the API is ready without manual imports.
@@ -113,4 +113,4 @@ query {
 ```
 
 ## Notes
-- Target framework is net10.0; this requires a .NET 10 SDK (preview). If you want .NET 8 LTS, update the project file and NuGet packages accordingly.
+- Target framework is net9.0; this requires a .NET 9 SDK. If you want .NET 8 LTS, update the project file and NuGet packages accordingly.
