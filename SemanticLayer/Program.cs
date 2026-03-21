@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SemanticLayer.Data;
 using SemanticLayer.GraphQL;
+using SemanticLayer.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,9 @@ Directory.CreateDirectory(System.IO.Path.GetDirectoryName(resolvedDbPath) ?? bui
 
 builder.Services.AddDbContext<DealsDbContext>(options =>
 	options.UseSqlite($"Data Source={resolvedDbPath}"));
+
+builder.Services.AddScoped<Query>();
+builder.Services.AddControllers();
 
 builder.Services
 	.AddGraphQLServer()
@@ -31,6 +35,9 @@ using (var scope = app.Services.CreateScope())
 	await DealSeeder.SeedAsync(dbContext, resolvedCsvPath);
 }
 
+app.UseApiKeyAuthentication();
+
+app.MapControllers();
 app.MapGraphQL("/graphql");
 
 await app.RunAsync();
